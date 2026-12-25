@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="190" viewBox="0 0 980 190" role="img" aria-label="ortodent Centro Odontológico">
+<title>ortodent — Centro Odontológico</title>
+<defs><linearGradient id="green" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#29C9C0"/><stop offset="1" stop-color="#0B8F8A"/></linearGradient><linearGradient id="lilac" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#C995BD"/><stop offset="1" stop-color="#A3639A"/></linearGradient></defs>
+<!-- Original-style solid circular od mark; the d has its upright stem -->
+<circle cx="67" cy="100" r="53" fill="url(#green)"/>
+<circle cx="173" cy="100" r="53" fill="url(#lilac)"/>
+<rect x="215" y="13" width="11" height="89" rx="5.5" fill="url(#lilac)"/>
+<!-- Silver orthodontic wire, precisely horizontal -->
+<path d="M 10 100 H 229" stroke="#7B9B9F" stroke-width="10" stroke-linecap="round"/>
+<path d="M 10 98 H 229" stroke="#F7FCFC" stroke-width="5.5" stroke-linecap="round"/>
+<!-- Four metal brackets: two on each letter -->
+<rect x="45" y="86" width="17" height="28" rx="4" fill="#F5FAFA" stroke="#B4C6C9" stroke-width="1.7"/><path d="M48 89 V108" stroke="#FFFFFF" stroke-width="2" opacity=".7"/><rect x="71" y="86" width="17" height="28" rx="4" fill="#F5FAFA" stroke="#B4C6C9" stroke-width="1.7"/><path d="M74 89 V108" stroke="#FFFFFF" stroke-width="2" opacity=".7"/><rect x="151" y="86" width="17" height="28" rx="4" fill="#F5FAFA" stroke="#B4C6C9" stroke-width="1.7"/><path d="M154 89 V108" stroke="#FFFFFF" stroke-width="2" opacity=".7"/><rect x="177" y="86" width="17" height="28" rx="4" fill="#F5FAFA" stroke="#B4C6C9" stroke-width="1.7"/><path d="M180 89 V108" stroke="#FFFFFF" stroke-width="2" opacity=".7"/>
+<path d="M 260 30 V 159" stroke="#D8EEEE" stroke-width="2.5" opacity=".95"/>
+<!-- Keep orto and dent as separately colored exact words -->
+<text x="285" y="111" font-family="DejaVu Sans, Arial, sans-serif" font-size="76" font-weight="700" letter-spacing="-3"><tspan fill="#16B7AF">orto</tspan><tspan fill="#B77BAD">dent</tspan></text>
+<text x="289" y="151" font-family="DejaVu Sans, Arial, sans-serif" font-size="22" font-weight="700" letter-spacing="4" fill="#FFFFFF">CENTRO ODONTOLÓGICO</text>
+</svg>

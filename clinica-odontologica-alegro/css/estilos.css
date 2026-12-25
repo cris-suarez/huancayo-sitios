@@ -1,0 +1,490 @@
+/* Clínica Odontológica Alegro — v4
+   Estilo: gilded-noir-frame (fondo casi negro, serif caligráfica con tracking, acento único).
+   El turquesa de la marca Alegro ocupa el rol del dorado de la fuente. */
+
+:root {
+  /* Paleta por rol */
+  --bg: #0a0d0d;            /* fondo casi negro (tinte frío para el turquesa) */
+  --bg-2: #0c1011;          /* segundo casi negro, sección de listas */
+  --accent: #4ac1ae;        /* turquesa Alegro (logo): titulares, botones, rayas, bordes */
+  --accent-75: rgba(74, 193, 174, .75);
+  --accent-veil: rgba(74, 193, 174, .07);
+  --accent-25: rgba(74, 193, 174, .25);   /* hilo de los fondos del relevo (enriquecimiento) */
+  --white: #fff;            /* h3, valores, etiquetas, links del menú */
+  --grey: #aaa;             /* cuerpo y líneas meta */
+  --quote-rule: #e2e2e2;
+  --ink: #000;              /* texto de botón */
+  --shade: rgba(0, 0, 0, .93);
+  --shade-31: rgba(0, 0, 0, .31);
+
+  /* Tipografía */
+  --display: 'Cormorant Upright', 'Cormorant', Georgia, serif;
+  --body: 'Source Sans 3', 'Source Sans Pro', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --h1: clamp(2.5rem, 1.2rem + 5.6vw, 5.63rem);
+  --h2: clamp(2rem, 1rem + 4vw, 4rem);
+  --h3: clamp(1.5rem, .925rem + 2.355vw, 2.81rem);
+  --h4: clamp(1rem, .56rem + 1.8vw, 2rem);
+  --h5: 1.5rem;
+
+  /* Espaciado medido (escritorio / ≤991 / ≤767) */
+  --gutter: 2.5rem;
+  --pad-std: 3rem;
+  --pad-lg: 6rem;
+  --pad-xl: 8rem;
+  --mb: 2rem;
+  --frame: 1rem;
+}
+@media (max-width: 991px) {
+  :root { --pad-std: 2.5rem; --pad-lg: 5rem; --pad-xl: 6rem; --mb: 1.5rem; }
+}
+@media (max-width: 767px) {
+  :root { --gutter: 1.25rem; --pad-std: 1.5rem; --pad-lg: 3.5rem; --pad-xl: 4rem; --mb: 1.25rem; --frame: .625rem; }
+}
+
+/* Base */
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; background: var(--bg); }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--grey);
+  font: 400 1rem/1.5 var(--body);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+@supports (overflow: clip) { body { overflow-x: clip; } }
+img, svg { display: block; max-width: 100%; }
+img { height: auto; }
+p, figure, blockquote { margin: 0; }
+a { color: inherit; text-decoration: none; }
+h1, h2, h3, h4, h5 { margin: 0; font-family: var(--display); }
+h1 { font-size: var(--h1); line-height: 1.2; font-weight: 700; letter-spacing: 4px; color: var(--accent); }
+h2 { font-size: var(--h2); line-height: 1.2; font-weight: 600; letter-spacing: 3px; color: var(--accent); }
+h3 { font-size: var(--h3); line-height: 1.2; font-weight: 600; letter-spacing: 4px; color: var(--white); }
+h1, h2 { text-wrap: balance; }
+.h4 { font: 400 var(--h4)/1.4 var(--display); letter-spacing: 4px; color: var(--accent); }
+[id] { scroll-margin-top: 1rem; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.btn:focus-visible, .wa:focus-visible { outline-color: var(--white); }
+
+.skip {
+  position: absolute; left: -9999px; top: 1rem; z-index: 100;
+  background: var(--accent); color: var(--ink); padding: .5rem 1rem; font-weight: 600;
+}
+.skip:focus { left: 1rem; }
+.sr {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+
+/* Retícula */
+.shell { padding-inline: var(--gutter); }
+.container { width: 100%; max-width: 80rem; margin-inline: auto; }
+.container--m { max-width: 64rem; }
+.sec-std { padding-block: var(--pad-std); }
+.sec-lg { padding-block: var(--pad-lg); }
+.sec-xl { padding-block: var(--pad-xl); }
+
+/* Botón y enlaces */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  padding: .5rem 2rem; min-height: 2.5rem;
+  border: 0; border-radius: 0; cursor: pointer;
+  background-color: var(--accent); color: var(--ink);
+  font: 700 1.0625rem/1.5 var(--display); letter-spacing: .5px; text-align: center;
+  transition: opacity 200ms ease, background-color 200ms ease, color 200ms ease;
+}
+.btn:hover { background-color: var(--accent-75); }
+.link { color: var(--white); font-weight: 600; }
+.link::after { content: "\2009\2192"; }
+.link:hover { color: var(--accent); }
+
+/* Enriquecimiento — botón con texto que rueda (webflow-microinteractions, Buttons):
+   dos copias de la etiqueta en una caja recortada; la 2.ª sube un 100 % al pasar el cursor.
+   ≈0.35 s medido; curva = la de la base (ease). La copia lleva aria-hidden. */
+.roll { position: relative; display: block; overflow: hidden; }
+.roll > span { display: block; transition: transform 350ms ease; }
+.roll > span + span { position: absolute; inset: 0; transform: translateY(100%); }
+.btn:hover .roll > span:first-child, .btn:focus-visible .roll > span:first-child { transform: translateY(-100%); }
+.btn:hover .roll > span + span, .btn:focus-visible .roll > span + span { transform: none; }
+
+/* Enriquecimiento — subrayado "slide" (webflow-microinteractions, 20 Line Hover):
+   línea de 1px del color del texto; al pasar el cursor la de arriba crece desde la izquierda
+   y la de 4px más abajo se va hacia la derecha. 300 ms ease. */
+.uline { position: relative; display: inline-block; }
+.uline::before, .uline::after {
+  content: ""; position: absolute; left: 0; width: 100%; height: 1px;
+  background: currentColor; pointer-events: none; transition: transform 300ms ease, opacity 300ms ease;
+}
+.uline::before { top: 100%; transform: scaleX(0); transform-origin: 0 50%; }
+.uline::after { top: calc(100% + 4px); transform-origin: 100% 50%; }
+.uline:hover::before, .uline:focus-visible::before, a:hover > .uline::before, a:focus-visible > .uline::before { transform: scaleX(1); }
+.uline:hover::after, .uline:focus-visible::after, a:hover > .uline::after, a:focus-visible > .uline::after { transform: scaleX(0); }
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 2rem; }
+.label { font: 700 1.5rem/1.3 var(--display); letter-spacing: 3px; color: var(--white); }
+
+/* Navegación (en flujo, se va con el scroll) */
+.nav { position: relative; z-index: 20; height: 6rem; padding-inline: var(--gutter); background: var(--bg); }
+.nav__row { max-width: 80rem; height: 100%; margin-inline: auto; display: flex; align-items: center; justify-content: space-between; }
+.nav__brand img { height: 3rem; width: auto; }
+.nav__menu { display: flex; align-items: center; }
+.nav__links { display: flex; flex-wrap: wrap; margin-right: 1rem; }
+.nav__links a { padding: 1rem; color: var(--white); font-weight: 600; }
+.nav__links a:hover { color: var(--accent); }
+.nav__toggle { display: none; }
+.nav__curtain, .nav__extra { display: none; }
+
+/* Enriquecimiento — menú cortina con borde líquido (pinned-slider-menu §1, tricks-menu-slider).
+   Cortina = acento turquesa (rol --ink de la receta), texto = fondo casi negro (rol --paper).
+   Sin anillo en la hamburguesa: la base es de radio 0. La caída, la onda y la subida de los
+   enlaces las anima js/main.js; sin JS de movimiento la cortina aparece con un fundido de 200 ms. */
+@media (max-width: 991px) {
+  .js .nav__toggle {
+    position: relative; z-index: 2;
+    display: flex; flex-direction: column; justify-content: center; gap: .45rem;
+    width: 2.5rem; height: 2.5rem; padding: .3rem; border: 0; background: none; cursor: pointer;
+  }
+  .nav__toggle span { display: block; height: 2px; background: var(--accent); transition: transform 400ms ease, opacity 400ms ease, background-color 400ms ease; }
+  .nav.is-open .nav__toggle span:nth-child(1) { transform: translateY(calc(.45rem + 2px)) rotate(45deg); }
+  .nav.is-open .nav__toggle span:nth-child(2) { opacity: 0; }
+  .nav.is-open .nav__toggle span:nth-child(3) { transform: translateY(calc(-.45rem - 2px)) rotate(-45deg); }
+  .nav.is-open .nav__toggle span, .nav.is-closing .nav__toggle span { background-color: var(--bg); }
+  .nav.is-open, .nav.is-closing { z-index: 60; }
+  html.menu-open { overflow: hidden; }
+
+  .js .nav__menu {
+    position: fixed; inset: 0; z-index: 1;
+    flex-direction: column; align-items: flex-start;
+    padding: 6rem var(--gutter) 3rem;
+    overflow-y: auto; overscroll-behavior: contain;
+    color: var(--bg);
+    visibility: hidden; opacity: 0;
+    transition: opacity 200ms ease, visibility 0s linear 200ms;
+  }
+  .js .nav.is-open .nav__menu { visibility: visible; opacity: 1; transition: opacity 200ms ease; }
+  .fx-motion .nav__menu, .fx-motion .nav.is-open .nav__menu { opacity: 1; transition: none; }
+  .fx-motion .nav.is-closing .nav__menu { visibility: visible; }
+
+  .js .nav__curtain {
+    position: fixed; left: 0; right: 0; top: 0; z-index: -1; height: 101%;
+    display: flex; flex-direction: column; pointer-events: none;
+  }
+  .nav__fill { flex: 1; background: var(--accent); }
+  .nav__wave { flex: none; width: 100%; max-width: none; height: 20.3vw; margin-top: -1px; fill: var(--accent); overflow: visible; }
+
+  .js .nav__links { flex-direction: column; align-items: flex-start; margin: auto 0 2rem; }
+  .js .nav__links a {
+    padding: .2rem 0; overflow: hidden; color: var(--bg);
+    font: 700 clamp(1.75rem, .9rem + 4.5vw, 3.75rem)/1.2 var(--display); letter-spacing: 3px;
+  }
+  .js .nav__links a:nth-child(1) { margin-left: 12.4vw; }   /* sangrías escalonadas de la fuente (12.4em y 6.2em, 1em = 1vw) */
+  .js .nav__links a:nth-child(3) { margin-left: 6.2vw; }
+  .js .nav__links a:hover { color: var(--bg); opacity: .7; }
+  .nav__t { display: inline-block; }
+  .js .nav__menu .btn { background-color: var(--bg); color: var(--accent); }
+  .js .nav__menu .btn:hover { background-color: var(--bg-2); }
+  .js .nav__extra {
+    display: flex; flex-wrap: wrap; gap: .5rem 1.75rem;
+    margin: 2.5rem 0 auto; padding: 0; list-style: none;
+  }
+  .js .nav__extra a { font-weight: 600; color: var(--bg); }
+  .js .nav__extra a:hover { opacity: .7; }
+  .js .nav__menu :focus-visible { outline-color: var(--bg); }
+  html:not(.js) .nav { height: auto; }
+  html:not(.js) .nav__row { flex-wrap: wrap; padding-block: 1rem; gap: .5rem; }
+  html:not(.js) .nav__menu { flex-wrap: wrap; }
+}
+@media (max-width: 767px) {
+  .nav__brand img { height: 2.6rem; }
+}
+@media (max-width: 479px) {
+  .nav { height: 4rem; }
+  .nav__brand img { height: 2.25rem; }
+  .js .nav__toggle { width: 2.2rem; height: 2.2rem; }
+}
+
+/* 1. Hero dividido */
+.hero__grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; align-items: center; }
+.hero__content { padding-block: var(--pad-std); }
+.hero__content h1, .hero__content p { margin-bottom: var(--mb); }
+.hero__media { width: 90%; }
+.hero__media img {
+  width: 100%; max-height: 44rem; object-fit: contain;
+  -webkit-mask-image: linear-gradient(180deg, #000 72%, transparent 100%);
+  mask-image: linear-gradient(180deg, #000 72%, transparent 100%);
+}
+@media (max-width: 767px) {
+  .hero__grid { display: flex; flex-direction: column; align-items: stretch; }
+  .hero__media { width: 100%; }
+}
+
+/* 2. Dos textos con ornamento central */
+.twin { position: relative; overflow: hidden; }
+.twin__mark {
+  position: absolute; left: 50%; top: 50%; width: 391px; max-width: 92%;
+  transform: translate(-50%, -50%); color: var(--accent); opacity: .08; pointer-events: none;
+}
+.twin .shell { position: relative; z-index: 1; }
+.twin__grid { display: grid; grid-template-columns: 1fr .5fr 1fr; gap: 16px; }
+.twin__block { align-self: center; }
+.twin__block--left { text-align: right; }
+.twin__block h2, .twin__block p { margin-bottom: var(--mb); }
+.twin__orn { justify-self: center; align-self: center; position: relative; z-index: 6; color: var(--accent); }
+.orn { width: 84px; height: auto; }
+.orn__hi { stroke: var(--white); }
+.orn__knurl { stroke: var(--grey); stroke-width: 1; }
+@media (max-width: 479px) {
+  .twin__grid { display: flex; flex-direction: column; gap: 2rem; }
+  .twin__block--left { text-align: left; }
+  .twin__orn { align-self: center; }
+  .orn { width: auto; height: 15rem; }
+}
+
+/* 3. Listas (filas con raya) alrededor de una imagen */
+.lists { background: var(--bg-2); overflow: hidden; }
+.lists__grid { display: grid; grid-template-columns: 1fr .75fr 1fr; gap: 16px; }
+.lists__title { text-align: center; margin-bottom: var(--mb); }
+.rows { list-style: none; margin: 0; padding: 0; }
+.row { margin-bottom: .8rem; }
+.row__top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.row__name { min-width: 0; font-size: var(--h5); line-height: 1.3; font-weight: 700; letter-spacing: 4px; color: var(--accent); }
+.row__rule { flex: 0 1 110px; min-width: 2rem; height: 2px; background: var(--accent); }
+.row__value { flex: none; white-space: nowrap; font: 600 1.5rem/1.3 var(--display); color: var(--white); }
+.row__value:hover { color: var(--accent); }
+.row__meta { margin-top: .125rem; color: var(--grey); }
+.row__meta a { color: var(--white); font-weight: 600; white-space: nowrap; }
+.row__meta a:hover { color: var(--accent); }
+.lists__note { margin-top: 1.25rem; color: var(--grey); font-size: .9375rem; }
+.lists__mid { display: flex; flex-direction: column; }
+.lists__media {
+  flex: 1 0 auto;
+  min-height: 26rem;
+  background-image: linear-gradient(180deg, transparent 93%, var(--shade)), url("../assets/gen-1.webp"), url("../assets/ref-instrumental.webp");
+  background-size: 100% 100%, contain, contain;
+  background-position: 0 0, 50% 50%, 50% 50%;
+  background-repeat: no-repeat;
+}
+.relay { display: none; }
+@media (max-width: 991px) {
+  .lists__grid { grid-template-columns: 1fr .75fr; row-gap: 3rem; }
+  .lists__col--left { grid-column: 1; grid-row: 1; }
+  .lists__col--right { grid-column: 1; grid-row: 2; }
+  .lists__mid { grid-column: 2; grid-row: 1 / span 2; }
+  .lists__media {
+    background-image: linear-gradient(180deg, transparent 69%, var(--shade) 75%), url("../assets/gen-1.webp"), url("../assets/ref-instrumental.webp");
+    background-position: 0 0, 50% 30%, 50% 30%;
+  }
+}
+@media (max-width: 767px) {
+  .lists__grid { display: flex; flex-direction: column; gap: 2.5rem; }
+  .lists__media {
+    min-height: 0; height: min(30rem, 115vw);
+    background-image: linear-gradient(180deg, transparent 75%, var(--shade) 79%), url("../assets/gen-1.webp"), url("../assets/ref-instrumental.webp");
+    background-position: 0 0, 50% 0, 50% 0;
+  }
+  .row__name { letter-spacing: 2px; }
+}
+@media (max-width: 479px) {
+  .lists__mid { display: none; }
+}
+
+/* Enriquecimiento — relevo sticky (sticky-stack-reveal §1, solo CSS).
+   Las 3 columnas de la base (especialidades · imagen · sedes) son las 3 columnas de la receta:
+   cada una empieza un fondo más abajo (+100vh) y su tarjeta se ancla; salen juntas con el 4.º
+   fondo, ya en la composición de la base. Ancho y alto suficientes para que quepan las filas;
+   en pantallas menores queda la retícula de la base. */
+@media (min-width: 1200px) and (min-height: 640px) {
+  .lists {
+    --relay-top: max(1.5rem, calc(50vh - 17.5rem));  /* centra una tarjeta de 35rem (la fuente: 25vh para 50vh) */
+    --relay-gap: 2.5rem;
+    position: relative; overflow: visible;           /* overflow:hidden en un ancestro rompe el sticky */
+  }
+  .lists__shell { position: absolute; inset: 0; z-index: 2; padding-block: 0; pointer-events: none; }
+  .lists__grid { position: relative; display: block; height: 100%; }
+  .lists__col, .lists__mid { position: absolute; bottom: 0; display: block; }
+  .lists__col { width: calc((100% - 2 * var(--relay-gap)) / 2.6); }
+  .lists__col--left { left: 0; top: var(--relay-top); }
+  .lists__mid { left: calc((100% - 2 * var(--relay-gap)) / 2.6 + var(--relay-gap)); width: calc((100% - 2 * var(--relay-gap)) * .6 / 2.6); top: calc(var(--relay-top) + 100vh); }
+  .lists__col--right { right: 0; top: calc(var(--relay-top) + 200vh); }
+
+  /* Tarjetas: el bloque desplazado de la base (1px turquesa + velo, 1rem) detrás de cada una */
+  .lists__card, .lists__media {
+    position: sticky; top: var(--relay-top); isolation: isolate;
+    min-height: 35rem; pointer-events: auto;
+  }
+  .lists__card { padding: 1.5rem 1.5rem 1.75rem; }
+  .lists__card::before, .lists__media::before {
+    content: ""; position: absolute; inset: 0; z-index: -1;
+    transform: translate(var(--frame), var(--frame));
+    border: 1px solid var(--accent); background: var(--accent-veil);
+  }
+  .lists__card::after, .lists__media::after { content: ""; position: absolute; inset: 0; z-index: -1; background-color: var(--bg); }
+  .lists__media { flex: none; background: none; }
+  .lists__media::after {
+    background-image: linear-gradient(180deg, transparent 93%, var(--shade)), url("../assets/gen-1.webp"), url("../assets/ref-instrumental.webp");
+    background-size: 100% 100%, contain, contain;
+    background-position: 0 0, 50% 50%, 50% 50%;
+    background-repeat: no-repeat;
+  }
+
+  /* Fondos que pasan: los dos casi negros de la base, un velo turquesa y un número fantasma al 8 % */
+  .relay { display: block; }
+  .relay__ground { position: relative; height: 100vh; overflow: hidden; border-top: 1px solid var(--accent-25); background: var(--bg-2); }
+  .relay__ground:nth-child(even) { background: radial-gradient(ellipse 70% 60% at 50% 0%, var(--accent-veil), transparent 70%), var(--bg); }
+  .relay__n {
+    position: absolute; right: var(--gutter); bottom: 1.5rem;
+    font: 700 clamp(7rem, 11vw, 12rem)/.8 var(--display); letter-spacing: 4px;
+    color: var(--accent); opacity: .08; pointer-events: none;
+  }
+}
+
+/* 4 y 7. Bloques divididos (declaración y contacto) */
+.split__grid { display: grid; grid-template-columns: .75fr .75fr; gap: 12px; align-items: center; }
+.split__content .label { margin-bottom: 1rem; }
+.split__content h2 { margin-bottom: var(--mb); }
+.quote {
+  margin-bottom: var(--mb); padding: .75rem 1.25rem;
+  border-left: .25rem solid var(--quote-rule);
+  font-size: 1.25rem; line-height: 1.5; color: var(--grey);
+}
+.split__content .h4 { margin-bottom: .125rem; }
+.split__role { margin-bottom: 1.25rem; }
+.split__sign { width: 200px; }
+.split__media--ref {
+  height: 550px;
+  background-image: url("../assets/gen-2.webp"), url("../assets/ref-consultorio.webp");
+  background-size: contain, contain;
+  background-position: 50% 50%, 50% 50%;
+  background-repeat: no-repeat;
+}
+.split--contact .split__media { grid-column: 2; grid-row: 1; }
+.split--contact .split__content { grid-column: 1; grid-row: 1; padding-right: 1.5rem; }
+.split__addr { margin-bottom: var(--mb); }
+.split__hours { margin-top: .25rem; }
+.split__hours--last { margin-bottom: var(--mb); }
+@media (max-width: 767px) {
+  .split__grid { display: flex; flex-direction: column; align-items: stretch; gap: 2.5rem; }
+  .split__media--ref { width: 100%; height: min(550px, 110vw); }
+  .split--contact .split__content { padding-right: 0; }
+  .split--contact .split__media { order: -1; }
+}
+
+/* Marco: bloque desplazado detrás de la foto (fachada y equipo) */
+.frame { position: relative; isolation: isolate; margin: 0 var(--frame) var(--frame) 0; }
+.frame::before {
+  content: ""; position: absolute; inset: 0; z-index: -1;
+  transform: translate(var(--frame), var(--frame));
+  border: 1px solid var(--accent); background: var(--accent-veil);
+}
+.frame img { position: relative; width: 100%; }
+
+/* 5. Equipo */
+.team__head { max-width: 48rem; margin: 0 auto 3.5rem; text-align: center; }
+.team__head .label, .team__head h2 { margin-bottom: 1rem; }
+.team__grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 4rem 2.5rem; }
+.doc .frame img { aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 12%; }
+.doc__name { margin-top: 1.25rem; font: 700 var(--h5)/1.3 var(--display); letter-spacing: 4px; color: var(--accent); }
+.doc__role { margin-top: .25rem; color: var(--white); font-weight: 600; }
+.doc__meta { font-size: .9375rem; color: var(--grey); }
+@media (max-width: 991px) {
+  .team__grid { grid-template-columns: repeat(2, 1fr); gap: 3rem 2rem; }
+}
+@media (max-width: 479px) {
+  .team__head { margin-bottom: 2.5rem; }
+  .team__grid { gap: 2.25rem 1rem; }
+  .doc__name { font-size: 1.15rem; letter-spacing: 2px; margin-top: 1rem; }
+  .doc__role { font-size: .9375rem; }
+  .doc__meta { font-size: .875rem; }
+}
+
+/* 6. Banda de imagen */
+.band__media { position: relative; height: 500px; overflow: hidden; }
+.band__media img { width: 100%; height: 100%; object-fit: cover; }
+.band__media::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(180deg, transparent, var(--shade-31) 80%);
+}
+.band__media figcaption {
+  position: absolute; right: 1rem; bottom: 1rem; z-index: 1;
+  padding: .125rem .5rem; background: var(--bg); color: var(--grey); font-size: .8125rem;
+}
+@media (max-width: 991px) { .band__media { height: 400px; } }
+@media (max-width: 767px) { .band { display: none; } }
+
+/* 8. Reserva */
+.book__inner { text-align: center; }
+.book__inner .label { margin-bottom: var(--mb); }
+.book__inner h2 { margin-bottom: .75rem; }
+.book__inner > p:not(.label) { margin-bottom: 3rem; }
+.book__form { display: flex; justify-content: center; align-items: stretch; gap: 32px; }
+.field {
+  min-height: 3rem; padding: .5rem 1rem;
+  border: 1px solid var(--accent); border-radius: 0; background-color: transparent;
+  color: var(--white); font: 400 1rem/1.5 var(--body);
+}
+.field::placeholder { color: var(--grey); opacity: 1; }
+#f-msg { flex: 1 1 22rem; max-width: 635px; }
+.field--select {
+  -webkit-appearance: none; appearance: none; padding-right: 2.75rem; cursor: pointer;
+  background-image: linear-gradient(45deg, transparent 50%, var(--accent) 50%), linear-gradient(135deg, var(--accent) 50%, transparent 50%);
+  background-position: calc(100% - 1.3rem) 55%, calc(100% - .95rem) 55%;
+  background-size: .35rem .35rem, .35rem .35rem;
+  background-repeat: no-repeat;
+}
+.field--select option { background: var(--bg); color: var(--white); }
+.book__form .btn { min-height: 3rem; }
+@media (max-width: 767px) {
+  .book__inner > p:not(.label) { margin-bottom: 1.5rem; }
+  .book__form { flex-direction: column; gap: 1rem; }
+  #f-msg { flex: none; max-width: none; }
+}
+
+/* Pie mínimo, mismo registro */
+.foot .sec-std { padding-block: 4rem 3rem; }
+.foot__grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 2rem; }
+.foot__brand img { height: 3rem; width: auto; margin-bottom: 1rem; }
+.foot__title { margin-bottom: .75rem; font: 700 1.25rem/1.3 var(--display); letter-spacing: 3px; color: var(--white); }
+.foot__list { list-style: none; margin: 0; padding: 0; }
+.foot__list li { margin-bottom: .4rem; }
+.foot__list a:hover { color: var(--accent); }
+.foot__legal { margin-top: 3rem; font-size: .875rem; }
+@media (max-width: 767px) {
+  .foot .sec-std { padding-bottom: 6rem; }
+  .foot__grid { grid-template-columns: 1fr 1fr; }
+  .foot__brand { grid-column: 1 / -1; }
+}
+@media (max-width: 400px) {
+  .foot__grid { grid-template-columns: 1fr; }
+}
+
+/* WhatsApp flotante (rectángulo, sin radio) */
+.wa {
+  position: fixed; right: 1.25rem; bottom: 1.25rem; z-index: 50;
+  width: 3.5rem; height: 3.5rem; display: grid; place-items: center;
+  background-color: var(--accent); color: var(--ink);
+  transition: background-color 200ms ease;
+}
+.wa:hover { background-color: var(--accent-75); }
+
+/* Lenis */
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-smooth [data-lenis-prevent] { overscroll-behavior: contain; }
+.lenis.lenis-stopped { overflow: hidden; }
+
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .js .nav__menu, .js .nav.is-open .nav__menu { transform: none; transition: opacity 200ms ease, visibility 0s; }
+  .nav__toggle span { transition: none; }
+  /* Enriquecimiento: sin desplazamientos; se conservan color y opacidad. El relevo sticky se
+     mantiene (va 1:1 con el scroll del usuario, sin interpolación). */
+  .roll > span { transition: none; transform: none !important; }
+  .roll > span + span { visibility: hidden; }
+  .uline::before, .uline::after { transform: none !important; transition: opacity 150ms ease; }
+  .uline::before { opacity: 0; }
+  .uline:hover::before, .uline:focus-visible::before, a:hover > .uline::before, a:focus-visible > .uline::before { opacity: 1; }
+  .uline:hover::after, .uline:focus-visible::after, a:hover > .uline::after, a:focus-visible > .uline::after { opacity: 0; }
+}

@@ -1,0 +1,505 @@
+/* Clínica Ortega v4 · base de diseño: clean-trust-split
+   Roles de la fuente con el azul de Ortega. Texto negro puro sobre blanco,
+   blanco puro sobre el azul. Un solo color de acento. */
+
+:root {
+  --brand: #145ea8;          /* azul de Ortega: botones, iconos, cuadrados, bandas */
+  --brand-tint: #9dbde2;     /* único tinte: borde de la flecha "anterior" */
+  --ink: #000;
+  --paper: #fff;
+  --nav-bg: #fcfdfe;
+  --on-brand: #fff;
+  --scrim: rgba(0, 0, 0, .7);
+  --dot: rgba(20, 20, 20, .35);
+  --dot-on: #141414;
+  --shadow-hover: 0 8px 8px -4px rgba(0, 0, 0, .2), 0 20px 24px -4px rgba(0, 0, 0, .2);
+
+  --r: .75rem;
+  --pill: 50rem;
+  --leaf: 30%;
+
+  --font: 'Urbanist', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+  --ease: cubic-bezier(.25, .1, .25, 1);
+
+  --gutter: 5%;
+  --sec: 7rem;
+  --head-gap: 5rem;
+  --h-lead: 1.5rem;
+  --lead-btn: 2rem;
+  --nav-h: 4.5rem;
+}
+@media (max-width: 991px) {
+  :root { --sec: 6rem; --head-gap: 4.5rem; }
+}
+@media (max-width: 767px) {
+  :root { --sec: 4rem; --head-gap: 3rem; --h-lead: 1.25rem; --lead-btn: 1.5rem; --nav-h: 4rem; }
+}
+
+/* ---------- base ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-padding-top: var(--nav-h); }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font);
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 1.5;
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+}
+img, svg { display: block; }
+img { max-width: 100%; height: auto; }
+h1, h2, h3, h4, h5, h6, p, ul, figure { margin: 0; }
+ul { padding: 0; list-style: none; }
+a { color: inherit; }
+button { font: inherit; }
+.sprite { position: absolute; width: 0; height: 0; overflow: hidden; }
+
+h1, h2, h3 { font-weight: 700; line-height: 1.2; }
+/* escala medida 2.5 → 3rem (h1) y 2.25 → 2.5rem (h2), interpolada entre 767 y 1280 px */
+h1 { font-size: clamp(2.5rem, 1.75rem + 1.56vw, 3rem); }
+h2 { font-size: clamp(2.25rem, 1.875rem + .78vw, 2.5rem); }
+h3 { font-size: 2rem; }
+.h4 { font-size: 1.5rem; line-height: 1.3; font-weight: 700; }
+.h6 { font-size: 1.25rem; line-height: 1.4; font-weight: 700; }
+.lead { font-size: clamp(1rem, .8125rem + .39vw, 1.125rem); }
+.brand-text { color: var(--brand); }
+.eyebrow { font-weight: 600; margin-bottom: 1rem; }
+@media (max-width: 767px) {
+  .h4 { line-height: 1.4; }
+  .h6 { font-size: 1.125rem; }
+}
+
+.skip {
+  position: absolute; left: 1rem; top: -5rem; z-index: 100;
+  background: var(--ink); color: var(--paper);
+  padding: .75rem 1.25rem; border-radius: var(--pill);
+  font-weight: 600; text-decoration: none;
+}
+.skip:focus { top: 1rem; }
+
+:focus-visible { outline: 2px solid var(--brand); outline-offset: 3px; }
+.band :focus-visible, .foot :focus-visible, .cta :focus-visible { outline-color: var(--on-brand); }
+
+/* ---------- retícula ---------- */
+.sec { padding: var(--sec) var(--gutter); }
+.wrap { max-width: 80rem; margin-inline: auto; }
+.wrap--sm { max-width: 48rem; }
+.head { max-width: 48rem; margin-bottom: var(--head-gap); }
+.head .lead { margin-top: var(--h-lead); }
+.head--center { margin-inline: auto; text-align: center; }
+
+/* ---------- botones (todos píldora, transition .2s) ---------- */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: .5rem;
+  padding: .75rem 1.5rem;
+  border: 1px solid var(--brand); border-radius: var(--pill);
+  font-weight: 600; line-height: 1.5; text-align: center; text-decoration: none;
+  cursor: pointer;
+  transition: background-color .2s, color .2s, border-color .2s;
+}
+.btn--sm { padding: .5rem 1.25rem; }
+.btn--primary { background: var(--brand); color: var(--on-brand); }
+.btn--primary:hover { border-color: var(--ink); }
+.btn--outline { background: transparent; color: var(--ink); }
+.btn--outline:hover { background: var(--brand); color: var(--on-brand); }
+.btn--alt { background: var(--brand); color: var(--on-brand); border-color: var(--on-brand); }
+.btn--alt:hover { background: var(--paper); color: var(--ink); }
+.btn--cta { background: var(--brand); color: var(--on-brand); font-weight: 700; }
+.btn--cta:hover { background: var(--paper); color: var(--ink); border-color: var(--ink); }
+.btn--ghost { background: transparent; color: var(--on-brand); border-color: var(--on-brand); }
+.btn--ghost:hover { background: var(--paper); color: var(--ink); }
+/* INJERTO text-roll (webflow-microinteractions): el JS mete las dos copias solo con
+   ratón y sin movimiento reducido; la copia 2 espera debajo, oculta por el overflow */
+.btn .roll { overflow: hidden; }
+.btn .roll__b { display: block; position: absolute; left: 0; top: 100%; transform: translateY(100%); }
+
+/* botón del hero: píldora blanca + círculo azul con flecha (y su gemela) */
+.btn-hero {
+  display: inline-flex; align-items: center; gap: 1rem;
+  height: 3.25rem; padding: 0 .2rem 0 1.5rem;
+  background: var(--paper); color: var(--ink);
+  border: 1px solid var(--brand); border-radius: var(--pill);
+  font-size: 1.125rem; font-weight: 700; line-height: 1.2; text-decoration: none;
+  transition: border-color .2s;
+}
+.btn-hero:hover { border-color: var(--ink); }
+.btn-hero__slot {
+  position: relative; flex: none;
+  width: 3rem; height: 3rem; border-radius: 50%; overflow: hidden;
+}
+.btn-hero__circle {
+  position: absolute; top: 50%; left: .125rem;
+  width: 2.75rem; height: 2.75rem; margin-top: -1.375rem;
+  display: grid; place-items: center;
+  border-radius: 50%; background: var(--brand); color: var(--on-brand);
+}
+.btn-hero__twin { left: -54px; }
+.btn-hero__circle svg { width: 1.25rem; height: 1.25rem; }
+
+/* ---------- 1. navbar ---------- */
+.nav {
+  position: sticky; top: 0; z-index: 50;
+  background: var(--nav-bg);
+  border-bottom: 1px solid var(--brand);
+}
+.nav__bar {
+  position: relative;
+  min-height: var(--nav-h);
+  padding-inline: var(--gutter);
+  display: flex; align-items: center; justify-content: space-between; gap: 2rem;
+}
+.nav__brand {
+  display: inline-flex; align-items: center;
+  height: 2.75rem; padding: 0 .8rem;
+  background: var(--brand); border-radius: var(--r);
+}
+.nav__brand img { height: 2.1rem; width: auto; }
+.nav__menu { display: flex; align-items: center; }
+.nav__link {
+  display: inline-block; padding: .4rem 1rem;
+  color: var(--ink); font-weight: 500; text-decoration: none;
+}
+.roll { position: relative; display: block; overflow: hidden; }
+.roll__a { display: block; }
+.roll__b { display: none; }
+@media (min-width: 992px) {
+  /* copia 2 aparcada debajo antes de que cargue el JS (sin destello) */
+  .roll__b { display: block; position: absolute; left: 0; top: 100%; transform: translateY(100%); }
+}
+.nav__cta { margin-left: 1rem; }
+
+.nav__burger {
+  display: none; position: relative;
+  width: 48px; height: 48px; padding: 0;
+  background: transparent; border: 0; cursor: pointer;
+}
+.nav__bar-line {
+  position: absolute; left: 12px;
+  width: 24px; height: 2px; background: var(--ink);
+}
+.nav__bar-line--t { top: 15px; }
+.nav__bar-line--m { top: 23px; }
+.nav__bar-line--b { top: 31px; }
+
+@media (max-width: 991px) {
+  .js .nav__burger { display: block; }
+  .js .nav__menu {
+    position: absolute; top: calc(100% + 1px); left: 0; right: 0;
+    height: 0; overflow: hidden; visibility: hidden;
+    flex-direction: column; align-items: flex-start;
+    padding: 0 var(--gutter);
+    background: var(--paper);
+    border-bottom: 0 solid var(--ink);
+    transition: height .5s var(--ease), visibility 0s linear .5s;
+  }
+  .js .nav.is-open .nav__menu {
+    height: 50dvh; overflow-y: auto; visibility: visible;
+    border-bottom-width: 1px;
+    transition: height .5s var(--ease);
+  }
+  .js .nav__link { padding: .7rem 0; font-size: 1.25rem; }
+  .js .nav__link:first-child { margin-top: 1.25rem; }
+  .js .nav__cta { margin: 1rem 0 1.5rem; }
+  /* sin JS: los enlaces quedan visibles debajo del logo */
+  .no-js .nav__bar { flex-wrap: wrap; padding-block: .75rem; }
+  .no-js .nav__menu { flex-wrap: wrap; }
+  .no-js .nav__link { padding-inline: 0; margin-right: 1rem; }
+  .no-js .nav__cta { margin-left: 0; }
+}
+/* hamburguesa sin GSAP o con movimiento reducido: cambio instantáneo a X */
+html:not(.fx) .nav.is-open .nav__bar-line--t { transform: translateY(8px) rotate(-45deg); }
+html:not(.fx) .nav.is-open .nav__bar-line--m { width: 0; }
+html:not(.fx) .nav.is-open .nav__bar-line--b { transform: translateY(-8px) rotate(45deg); }
+html:not(.fx) .nav__link:hover { color: var(--brand); }
+
+/* ---------- 2. hero partido ---------- */
+.hero__grid {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: start;
+}
+.hero__copy .btn-hero { margin-top: var(--lead-btn); }
+.hero__links { margin-top: 1.25rem; }
+.hero__links a, .contact__item p a { text-decoration: underline; text-underline-offset: .15em; }
+.hero__img {
+  width: 100%; margin-top: 5rem;
+  aspect-ratio: 2 / 1; object-fit: cover; object-position: 50% 30%;
+}
+
+/* ---------- 3. servicios · INJERTO sticky-stack-reveal ----------
+   Idea de la fuente: la tarjeta se ancla con position:sticky mientras lo de abajo pasa.
+   Aquí lo que pasa es la tarjeta siguiente, que sube y se apila con 1 rem de escalón.
+   Solo CSS (sigue el scroll 1:1, sin interpolar). Ningún ancestro con overflow ni transform. */
+.serv { display: grid; }
+.stack { display: flex; flex-direction: column; gap: clamp(2rem, 10vh, 6rem); }
+.card {
+  display: flex; flex-direction: column; gap: 1.5rem;
+  padding: 2rem;
+  background: var(--paper); color: var(--ink);
+  border: 1px solid var(--ink); border-radius: var(--r);
+  transition: background-color .2s, border-color .2s, color .2s, box-shadow .2s;
+}
+.card__top { display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem; }
+.card__icon {
+  width: 3rem; height: 3rem;
+  fill: none; stroke: currentColor; stroke-width: 1.5;
+  stroke-linecap: round; stroke-linejoin: round;
+}
+.card__num { font-weight: 600; color: var(--brand); transition: color .2s; }
+.card__title { font-size: 1.5rem; line-height: 1.3; font-weight: 700; }
+.card:hover {
+  background: var(--brand); border-color: var(--brand); color: var(--on-brand);
+  box-shadow: var(--shadow-hover);
+}
+.card:hover .card__num { color: var(--on-brand); }
+.stack .card:nth-child(2) { --i: 1; }
+.stack .card:nth-child(3) { --i: 2; }
+.stack .card:nth-child(4) { --i: 3; }
+.stack .card:nth-child(5) { --i: 4; }
+.stack .card:nth-child(6) { --i: 5; }
+@media (min-width: 992px) {
+  .serv { grid-template-columns: minmax(0, .8fr) minmax(0, 1fr); gap: 5rem; align-items: start; }
+  .serv__head { margin-bottom: 0; }
+}
+/* el anclaje solo si la tarjeta cabe entera en pantalla (no en móviles apaisados) */
+@media (min-height: 40rem) {
+  .stack .card { position: sticky; top: calc(var(--nav-h) + 2rem + var(--i, 0) * 1rem); }
+}
+@media (min-height: 40rem) and (min-width: 992px) {
+  .serv__head { position: sticky; top: calc(var(--nav-h) + 2rem); }
+}
+
+/* ---------- 4/5. filas de imagen y texto con cuadrado de marca ---------- */
+.feat { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center; }
+.feat__media { position: relative; width: 36vw; max-width: 100%; isolation: isolate; }
+.feat--a .feat__media { justify-self: start; }
+.feat--b .feat__media { justify-self: end; }
+.feat__sq {
+  position: absolute; top: 0; z-index: -1;
+  width: 100%; aspect-ratio: 1 / 1;
+  margin-top: -8%;
+  background: var(--brand); border-radius: var(--r);
+}
+.feat--a .feat__sq { left: 0; margin-left: -3%; }
+.feat--b .feat__sq { right: 0; margin-right: -3%; }
+.feat__img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
+.feat--a .feat__img { border-radius: var(--r) var(--leaf) var(--r) var(--r); }
+.feat--b .feat__img { border-radius: var(--leaf) var(--r) var(--r) var(--r); }
+.feat__copy .lead { margin-top: var(--h-lead); }
+.feat__copy .btn { margin-top: var(--lead-btn); }
+.ticks { display: grid; gap: 1rem; margin-top: var(--lead-btn); }
+.ticks li { display: flex; align-items: flex-start; gap: 1rem; }
+.ticks__icon { flex: none; width: 1.5rem; height: 1.5rem; color: var(--brand); }
+
+/* ---------- 6. áreas · INJERTO pinned-slider-menu (tricks-menu-slider) ----------
+   Slider en bucle con 3 fotos (1 en móvil) y la central como foco. Dos arcos del color
+   del fondo recortan arriba y abajo las fotos: se lee como una pantalla cóncava.
+   El slider sale a sangre y su contenido queda alineado con .wrap (mismo gutter).
+   Sin JS: fila con scroll-snap, todo visible. */
+.car { overflow: hidden; }
+.lens {
+  --lens-h: clamp(22rem, 41.88vw, 52rem);
+  position: relative; overflow: hidden;
+  margin-inline: calc(50% - 50vw);
+  padding-inline: calc(50vw - 50%);
+}
+.lens__track { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; }
+.car__slide {
+  flex: 0 0 33.333%; min-width: 0;
+  padding-inline: max(.25rem, .52vw);
+  scroll-snap-align: start;
+}
+.js .lens__track { overflow: visible; touch-action: pan-y; cursor: grab; will-change: transform; }
+.car__img {
+  width: 100%; height: var(--lens-h); object-fit: cover;
+  border-radius: var(--r);
+  -webkit-user-drag: none; user-select: none; pointer-events: none;
+}
+.car__img--top { object-position: 50% 12%; }
+.car__name { margin-top: 1.5rem; font-size: 1.25rem; line-height: 1.4; font-weight: 600; }
+.car__role { font-size: 1.125rem; }
+.car__bio { margin-top: 1rem; }
+/* arcos: alto = 6.3 % del ancho del slider (viewBox 100 × 6.3), relleno = fondo de la sección */
+.lens__arc {
+  position: absolute; left: 0; top: -1px; z-index: 2;
+  width: 100%; height: auto; aspect-ratio: 100 / 6.3;
+  fill: var(--paper); pointer-events: none;
+}
+.lens__arc--b { top: calc(var(--lens-h) + 1px); transform: translateY(-100%) rotate(180deg); }
+.lens__nav { display: none; }
+.js .lens__nav { display: flex; justify-content: center; gap: 1rem; margin-top: 2.5rem; }
+@media (min-width: 768px) {
+  /* como en la fuente: los botones se apoyan en la parte más gruesa del arco inferior */
+  .js .lens__nav {
+    position: absolute; left: 0; right: 0; z-index: 3; margin: 0;
+    top: calc(var(--lens-h) - 3.1vw - 1.5rem);
+  }
+}
+/* botón circular con relleno diagonal (desde la esquina superior derecha) */
+.cbtn {
+  position: relative; display: grid; place-items: center;
+  width: 3rem; height: 3rem; padding: 0;
+  border: 1px solid var(--brand); border-radius: 50%;
+  overflow: hidden; -webkit-mask-image: -webkit-radial-gradient(white, black);
+  background: transparent; color: var(--brand);
+  cursor: pointer; transition: transform .2s var(--ease);
+}
+.cbtn--prev { border-color: var(--brand-tint); }
+.cbtn:active { transform: scale(.9); }
+.cbtn__fill {
+  position: absolute; top: -100%; right: -100%;
+  width: 100%; height: 100%; border-radius: 50%;
+  background: var(--brand);
+}
+.cbtn__ico { position: relative; z-index: 1; width: 1.25rem; height: 1.25rem; }
+.cbtn--prev .cbtn__ico { transform: rotate(180deg); }
+/* sin GSAP o con movimiento reducido: cambio de color instantáneo */
+html:not(.fx) .cbtn:hover { background: var(--brand); color: var(--on-brand); }
+.sr-only {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+
+/* sub-CTA (bajo carrusel, FAQ y especialidades) */
+.subcta { max-width: 35rem; margin-top: 5rem; }
+.car .subcta { margin-top: 6rem; }
+.subcta .lead { margin-top: 1rem; }
+.subcta .btn { margin-top: var(--lead-btn); }
+
+/* ---------- 7. banda FAQ ---------- */
+.band { background: var(--brand); color: var(--on-brand); }
+.faq { border-bottom: 1px solid var(--on-brand); }
+.faq__item { border-top: 1px solid var(--on-brand); }
+.faq__q {
+  display: flex; align-items: center; justify-content: space-between; gap: 1.5rem;
+  padding: 1.25rem 0;
+  font-size: 1.125rem; font-weight: 700;
+  list-style: none; cursor: pointer;
+}
+.faq__q::-webkit-details-marker { display: none; }
+.faq__q::marker { content: ""; }
+.faq__chev { flex: none; width: 2rem; height: 2rem; }
+html:not(.fx) .faq__item[open] .faq__chev { transform: rotate(180deg); }
+.faq__a { overflow: hidden; }
+.faq__a p { max-width: 48rem; padding-bottom: 1.5rem; }
+.faq__a a { color: var(--on-brand); text-decoration: underline; text-underline-offset: .15em; }
+
+/* ---------- 8. especialidades ---------- */
+.esp { columns: 4; column-gap: 3rem; }
+.esp li {
+  display: flex; align-items: flex-start; gap: .75rem;
+  padding-bottom: 1rem; break-inside: avoid;
+  font-size: 1.125rem; font-weight: 500;
+}
+.esp li::before {
+  content: ""; flex: none;
+  width: 1rem; height: 1rem; margin-top: .25em;
+  background: var(--brand);
+  clip-path: polygon(33% 0, 67% 0, 67% 33%, 100% 33%, 100% 67%, 67% 67%, 67% 100%, 33% 100%, 33% 67%, 0 67%, 0 33%, 33% 33%);
+}
+
+/* ---------- 9. contacto ---------- */
+.contact { display: grid; grid-template-columns: .5fr 1fr; gap: 5rem; }
+.contact__list { display: grid; gap: 2.5rem; align-content: start; }
+.contact__icon { width: 2rem; height: 2rem; margin-bottom: 1rem; color: var(--ink); }
+.contact__item .h6 { margin-bottom: .5rem; }
+.contact__item p + p { margin-top: .5rem; }
+.textlink {
+  display: inline-flex; align-items: center; gap: .5rem;
+  margin-top: 1rem; font-weight: 600; text-decoration: none;
+}
+.textlink svg { width: 1rem; height: 1rem; transition: transform .2s; }
+.textlink:hover svg { transform: translateX(3px); }
+.contact__map { position: relative; min-height: 25rem; }
+.contact__map iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+
+/* ---------- 10. banda CTA con foto ---------- */
+.cta { position: relative; isolation: isolate; color: var(--on-brand); text-align: center; }
+.cta__bg {
+  position: absolute; inset: 0; z-index: -2;
+  width: 100%; height: 100%; object-fit: cover; object-position: center;
+}
+.cta::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--scrim); }
+.cta__in .lead { margin-top: var(--h-lead); }
+.cta__in .btn { margin-top: var(--lead-btn); }
+
+/* ---------- 11. footer ---------- */
+.foot { background: var(--brand); color: var(--on-brand); padding: 5rem var(--gutter) 2rem; }
+.foot__top { display: grid; grid-template-columns: 1fr .5fr; gap: 8vw; padding-bottom: 5rem; }
+.foot__logo { display: inline-block; }
+.foot__logo img { height: 3rem; width: auto; }
+.foot__links { display: flex; flex-wrap: wrap; gap: 1.5rem; margin-top: 2rem; }
+.foot__links a, .foot__legal a { color: var(--on-brand); text-decoration: none; }
+.foot__links a { font-weight: 600; }
+.foot__links a:hover, .foot__legal a:hover { text-decoration: underline; text-underline-offset: .2em; }
+.foot__label { font-weight: 600; margin-bottom: 1rem; }
+.foot__social { display: flex; flex-wrap: wrap; gap: 16px; }
+.foot__tiny { margin-top: .75rem; font-size: .75rem; }
+.foot__bottom {
+  display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1.5rem;
+  padding-top: 2rem; border-top: 1px solid var(--on-brand);
+  font-size: .875rem;
+}
+.foot__legal { display: flex; flex-wrap: wrap; gap: 1.5rem; }
+.foot__credit a { color: var(--on-brand); text-decoration: underline; text-underline-offset: .2em; }
+
+/* WhatsApp flotante (azul de marca: un solo acento) */
+.wa-float {
+  position: fixed; right: 1.25rem; bottom: 1.25rem; z-index: 60;
+  display: grid; place-items: center;
+  width: 3.5rem; height: 3.5rem; border-radius: 50%;
+  background: var(--brand); color: var(--on-brand);
+  border: 1px solid var(--on-brand);
+  transition: background-color .2s, color .2s, border-color .2s;
+}
+.wa-float svg { width: 1.75rem; height: 1.75rem; }
+.wa-float:hover { background: var(--paper); color: var(--brand); border-color: var(--brand); }
+
+/* ---------- responsive ---------- */
+@media (max-width: 991px) {
+  .hero__grid { gap: 3rem; }
+  .esp { columns: 3; }
+  .contact { grid-template-columns: 1fr 1fr; gap: 3rem; }
+  .foot__top { grid-template-columns: 1fr; gap: 3rem; }
+}
+@media (max-width: 767px) {
+  .hero__grid { grid-template-columns: 1fr; gap: 1.25rem; }
+  .hero__img { margin-top: var(--head-gap); aspect-ratio: 4 / 3; object-position: 50% 35%; }
+  .feat { grid-template-columns: 1fr; gap: 3rem; }
+  .feat__media { width: 100%; }
+  .feat__sq { display: none; }
+  .feat--a .feat__img, .feat--b .feat__img { border-radius: var(--r); }
+  /* fuente: 1 foto por vista en ≤767 px, alto 89em (1em = 1vw) */
+  .lens { --lens-h: 89vw; }
+  .car__slide { flex-basis: 80%; }
+  .js .car__slide { flex-basis: 100%; }
+  .car .subcta { margin-top: 4rem; }
+  .subcta { margin-top: 3rem; }
+  .esp { columns: 2; column-gap: 1.5rem; }
+  .esp li { font-size: 1rem; gap: .6rem; }
+  .esp li::before { width: .875rem; height: .875rem; }
+  .contact { grid-template-columns: 1fr; }
+  .contact__map { min-height: 0; height: 25rem; }
+  .foot { padding-bottom: 6rem; }
+  .foot__links { flex-direction: column; gap: 1rem; }
+  .foot__bottom, .foot__legal { flex-direction: column; gap: 1rem; }
+}
+@media (max-width: 479px) {
+  .car__slide { flex-basis: 95%; }
+  .btn-hero { padding-left: 1.25rem; gap: .75rem; font-size: 1rem; }
+}
+
+/* ---------- movimiento reducido ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .card { transition: none; }
+  .card:hover { box-shadow: none; }
+  .js .nav__menu, .js .nav.is-open .nav__menu { transition: none; }
+  .roll__b { display: none !important; }
+  .textlink svg { transition: none; }
+  .card__num { transition: none; }
+  .cbtn { transition: none; }
+  .cbtn:active { transform: none; }
+  /* el mazo sticky se mantiene: sigue el scroll del usuario 1:1, sin interpolación */
+}

@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rediseños v4 Huancayo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=Fraunces:opsz,wght@9..144,500&display=swap" rel="stylesheet">
+<style>
+  :root { --bg: #f4f1ec; --card: #fff; --ink: #1d1a17; --soft: #5f5850; --line: #e2dcd3; --acc: #8a5a2b; --chip: #efe7dc; }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg: #141210; --card: #1e1b18; --ink: #f2ede6; --soft: #b3aa9f; --line: #2f2a25; --acc: #d9a46a; --chip: #2a2520; } }
+  :root[data-theme="dark"] { --bg: #141210; --card: #1e1b18; --ink: #f2ede6; --soft: #b3aa9f; --line: #2f2a25; --acc: #d9a46a; --chip: #2a2520; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 400 15px/1.55 Inter, system-ui, sans-serif; }
+  header { max-width: 1240px; margin: 0 auto; padding: 48px 16px 20px; }
+  h1 { font: 500 clamp(30px, 5vw, 48px)/1.1 Fraunces, Georgia, serif; margin: 0 0 12px; }
+  header p { max-width: 760px; margin: 0; color: var(--soft); }
+  .filters { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px; }
+  .filters button { font: 500 13px Inter, sans-serif; padding: 8px 14px; border-radius: 999px; border: 1px solid var(--line); background: var(--card); color: var(--ink); cursor: pointer; }
+  .filters button[aria-pressed="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+  main { max-width: 1240px; margin: 0 auto; padding: 12px 16px 64px; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 360px), 1fr)); gap: 22px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; display: flex; flex-direction: column; }
+  .thumb { display: block; aspect-ratio: 16 / 10; background: var(--chip); overflow: hidden; }
+  .thumb img { width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; transition: transform .5s ease; }
+  .card:hover .thumb img { transform: scale(1.03); }
+  .body { padding: 16px 18px 18px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
+  .top { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
+  h2 { font: 500 20px/1.2 Fraunces, Georgia, serif; margin: 0; }
+  .chip { font-size: 12px; padding: 3px 10px; border-radius: 999px; background: var(--chip); color: var(--soft); white-space: nowrap; }
+  dl { margin: 0; display: grid; gap: 6px; font-size: 13.5px; }
+  dt { font-weight: 700; color: var(--acc); font-size: 11.5px; letter-spacing: .06em; text-transform: uppercase; }
+  dd { margin: 0 0 4px; color: var(--soft); }
+  .links { margin-top: auto; display: flex; gap: 14px; padding-top: 6px; }
+  .links a { color: var(--ink); font-weight: 500; text-decoration: none; border-bottom: 1.5px solid var(--acc); padding-bottom: 1px; }
+  .links a.sec { color: var(--soft); border-color: var(--line); }
+  footer { max-width: 1240px; margin: 0 auto; padding: 0 16px 48px; color: var(--soft); font-size: 13px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Rediseños v4 · Huancayo</h1>
+  <p>21 sitios. Cada uno parte de un sitio distinto de la galería <strong>Made in Webflow (likes)</strong>, extraído con la skill (estructura, tipografía, paleta y animaciones medidas), y luego se le injertaron componentes de animación de otros sitios muy votados de la galería: slider con bordes curvos y menú cortina (T.Ricks Menu Slider), tarjetas que se anclan al bajar (Sticky On Scroll), microinteracciones con rebote (Daily Direction) y subrayados, texto que rueda y línea de tiempo (20 Link Effects / Relume Timeline). Las imágenes marcadas «Imagen referencial» se generaron con ChatGPT y no muestran personas.</p>
+  <div class="filters" role="group" aria-label="Filtrar por rubro">
+    <button type="button" data-f="todos" aria-pressed="true">Todos</button>
+    <button type="button" data-f="Dental" aria-pressed="false">Dental</button>
+    <button type="button" data-f="Clínica" aria-pressed="false">Clínica</button>
+    <button type="button" data-f="Restaurante" aria-pressed="false">Restaurante</button>
+    <button type="button" data-f="Hotel" aria-pressed="false">Hotel</button>
+  </div>
+</header>
+<main id="grid"></main>
+<footer>Propuestas de rediseño. Los datos de contacto son los publicados por cada negocio.</footer>
+<script>
+const S = [
+  ["restaurante-olimpico","Restaurante Olímpico","Restaurante","gilded-noir-frame · gerichtsite","Slider de platos y salones con bordes curvos, cursor doble, botón circular con relleno diagonal, subrayado dorado"],
+  ["leopardo-restaurant","Leopardo Restaurant","Restaurante","ember-dark-float · shibui","Slider curvo en «La casa», cursor doble en brasa, menú cortina líquido, botón circular"],
+  ["huancahuasi","Huancahuasi","Restaurante","kinetic-letter-pop · mocha-cafe-and-bar","Cursor doble, menú cortina líquido, rebote en los círculos de locales"],
+  ["cafe-colonial","Café Colonial","Restaurante","forest-gold-frame · cucina-lite","Slider curvo de platos, menú cortina, relleno diagonal en reservas, rebote en iconos"],
+  ["hotel-de-turistas-huancayo-casa-andina","Hotel de Turistas – Casa Andina","Hotel","layered-depth-parallax · mntn","Slider curvo de espacios, tarjetas que se anclan en «Cómo reservar», aro circular en flechas"],
+  ["hotel-centro-huancayo","Hotel Centro Huancayo","Hotel","monumental-caps-hero · guest-house-one-pager","Slider curvo de habitaciones, tarjetas que se anclan sobre la noche, texto que rueda"],
+  ["clinica-odontologica-alegro","Clínica Odontológica Alegro","Dental","gilded-noir-frame · gerichtsite","Relevo de tarjetas ancladas en especialidades y sedes, menú cortina turquesa, texto que rueda"],
+  ["clinica-odontologica-gutierrez","Clínica Odontológica Gutiérrez","Dental","forest-gold-frame · cucina-lite","Línea de tiempo con riel en «Tu primera cita», menú cortina morado, rebote en tratamientos"],
+  ["periodent","PerioDent","Dental","kinetic-letter-pop · mocha-cafe-and-bar","Slider curvo de servicios, línea de tiempo, texto que rueda"],
+  ["ortodent-arce","Ortodent Arce","Dental","layered-depth-parallax · mntn","Línea de tiempo en implantes, rebote en especialidades, menú cortina"],
+  ["clinica-dental-liandent","Clínica Dental Liandent","Dental","monumental-caps-hero · guest-house-one-pager","Equipo con rebote, línea de tiempo, menú cortina, cursor doble"],
+  ["caliddent","CalidDent","Dental","gradient-sky-centered · swayapp","Slider curvo de servicios, cursor doble, subrayado, botón circular"],
+  ["esteticadental.pe","EsteticaDental.pe","Dental","split-portrait-wave · lifkoach","Tarjetas ancladas en «Tu cita», menú cortina, cursor doble, texto que rueda"],
+  ["kdent-centro-odontologico","Kdent Centro Odontológico","Dental","soft-pill-product · remmy-health","Texto que rueda en botones, rebote en mosaicos y campo del hero, menú cortina azul"],
+  ["biosonrisa","BioSonrisa","Dental","warm-cream-frame · cozinha","Galería «Conoce la clínica» con slider curvo, botones circulares, rebote en tarjetas"],
+  ["clinica-dental-norero","Clínica Dental Norero","Dental","noir-fullbleed-caps · mulberry-street","Slider curvo, línea de tiempo, subrayados y texto que rueda"],
+  ["clinica-real","Clínica Real","Clínica","split-portrait-wave · lifkoach","Slider curvo de equipos, línea de tiempo en «Reserva en 3 pasos», rebote en especialidades"],
+  ["clinica-santo-domingo","Clínica Santo Domingo","Clínica","gradient-sky-centered · swayapp","Texto que rueda, rebote en el collage, menú cortina"],
+  ["clinica-ortega","Clínica Ortega","Clínica","clean-trust-split · health-hub-hospital","Servicios en mazo que se ancla, slider curvo de áreas, texto que rueda"],
+  ["confiasalud-ex-cayetano-heredia","ConfíaSalud (Ex Cayetano Heredia)","Clínica","announce-bar-corporate · clover-redesign","Tarjetas ancladas en especialidades, slider curvo de servicios, subrayados y texto que rueda"],
+  ["clinica-santa-cruz","Clínica Santa Cruz","Clínica","fullbleed-calm-center · keys-acupuncture-herbs","Relevo de fichas ancladas en áreas equipadas, slider curvo de sedes, texto que rueda"]
+];
+const grid = document.getElementById('grid');
+grid.innerHTML = S.map(([slug, name, rubro, base, inj]) => `
+  <article class="card" data-r="${rubro}">
+    <a class="thumb" href="${slug}/index.html"><img src="_thumbs/${slug}.webp" alt="Vista del sitio de ${name}" loading="lazy"></a>
+    <div class="body">
+      <div class="top"><h2>${name}</h2><span class="chip">${rubro}</span></div>
+      <dl>
+        <dt>Estilo base (Webflow)</dt><dd>${base}</dd>
+        <dt>Componentes injertados</dt><dd>${inj}</dd>
+      </dl>
+      <div class="links"><a href="${slug}/index.html">Abrir sitio</a></div>
+    </div>
+  </article>`).join('');
+document.querySelectorAll('.filters button').forEach(b => b.addEventListener('click', () => {
+  document.querySelectorAll('.filters button').forEach(x => x.setAttribute('aria-pressed', x === b));
+  const f = b.dataset.f;
+  document.querySelectorAll('.card').forEach(c => { c.hidden = f !== 'todos' && c.dataset.r !== f; });
+}));
+</script>
+</body>
+</html>
